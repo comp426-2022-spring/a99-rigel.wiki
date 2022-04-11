@@ -7,7 +7,7 @@ MongoDB collection name: `user`
 It is the user table for researchers who post surveys.
 ```
 {
-	user_id: Int,
+	user_id: Int,			// auto-incremented by the MongoDB trigger
 	user_name: String,
 	user_email: String,
 	email_verified: Bool,		// to show whether user has verified email or not
@@ -26,7 +26,7 @@ MongoDB collection name: `survey`
 ```
 {
 	// Basic survey information
-	survey_id: Int,
+	survey_id: Int,			// auto-incremented by the MongoDB trigger
 	survey_name: String,
 	survey_intro: String,		// a brief introduction of the survey
 	owner_id: Int,
