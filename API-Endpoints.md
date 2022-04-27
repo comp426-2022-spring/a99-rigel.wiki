@@ -233,6 +233,55 @@ Keep-Alive: timeout=5
 
 ## Survey submission
 
+### /add_survey/:userid (POST)
+
+#### Request body
+
+```
+{
+    "sender" : "d4ee26eee15148ee92c6cd394edd974e",
+    "survey_name" : "Survey 3",
+    "questions" : [
+        {
+            "type": "FreeInput",
+            "question": "Test 1"
+        }
+    ]
+}
+```
+
+#### Request cURL
+
+```
+curl http://localhost:5000/add_survey/5
+```
+
+#### Response body
+
+```
+{
+    "status": "sucess",
+    "result": {
+        "acknowledged": true,
+        "insertedId": "6269cdb8a7a4c8e861e01d12"
+    }
+}
+```
+
+#### Response headers
+
+```
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Access-Control-Allow-Origin: *
+Content-Type: application/json; charset=utf-8
+Content-Length: 90
+ETag: W/"5a-B4xr6qMC+3JNxCJotT+bp8b79Vg"
+Date: Wed, 27 Apr 2022 23:11:52 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+```
+
 ## Survey response
 
 ## Response collection
