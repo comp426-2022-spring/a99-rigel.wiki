@@ -101,6 +101,136 @@ Connection: keep-alive
 Keep-Alive: timeout=5
 ```
 
+## Surveys for a specific user
+
+### /surveys/:userid(GET)
+
+#### Request cURL
+
+```
+curl http://localhost:5000/surveys/5
+```
+
+#### Response body
+
+```
+[
+    {
+        "_id": "6260a340b67a6fafea376db0",
+        "survey_name": "Survey 1",
+        "survey_intro": "Just a line that will be ignored by the frontend.",
+        "owner_id": 5,
+        "owner_name": "Mike",
+        "questions": [
+            {
+                "type": "FreeInput",
+                "question": "Question 1"
+            },
+            {
+                "type": "FreeInput",
+                "question": "Question 2"
+            },
+            {
+                "type": "FreeInput",
+                "question": "Question 3"
+            }
+        ],
+        "survey_id": 1
+    },
+    {
+        "_id": "6260a431b67a6fafea376db1",
+        "survey_name": "Survey 2",
+        "survey_intro": "Another line that is going to be ignored.",
+        "owner_id": 5,
+        "owner_name": "Mike",
+        "questions": [
+            {
+                "type": "FreeInput",
+                "question": "Input1"
+            },
+            {
+                "type": "FreeInput",
+                "question": "Input2"
+            },
+            {
+                "type": "FreeInput",
+                "question": "Input3"
+            },
+            {
+                "type": "FreeInput",
+                "question": "Input4"
+            },
+            {
+                "type": "FreeInput",
+                "question": "Input5"
+            }
+        ],
+        "survey_id": 2
+    },
+    {
+        "_id": "6260b6e8767918ddfe5fe5a5",
+        "survey_name": "Survey 5",
+        "owner_id": 5,
+        "survey_intro": "Please fill out the questions below.",
+        "questions": [
+            {
+                "type": "FreeInput",
+                "question": "Test 3"
+            }
+        ],
+        "survey_id": 5
+    },
+    {
+        "_id": "62636b7991e57b5f52bcc6eb",
+        "survey_name": "Test Survey",
+        "owner_id": 5,
+        "survey_intro": "Please fill out the questions below.",
+        "questions": [
+            {
+                "type": "FreeInput",
+                "question": "What is your bmi?"
+            }
+        ],
+        "survey_id": 7
+    },
+    {
+        "_id": "62636bd791e57b5f52bcc6ee",
+        "survey_name": "Again Test",
+        "owner_id": 5,
+        "survey_intro": "Please fill out the questions below.",
+        "questions": [
+            {
+                "type": "FreeInput",
+                "question": "Hello there"
+            },
+            {
+                "type": "FreeInput",
+                "question": "Hi there"
+            },
+            {
+                "type": "FreeInput",
+                "question": "Next"
+            }
+        ],
+        "survey_id": 8
+    }
+]
+```
+
+#### Response headers
+
+```
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Access-Control-Allow-Origin: *
+Content-Type: application/json; charset=utf-8
+Content-Length: 1400
+ETag: W/"578-rhORcK01TVNLueBb+PRSzP0u7Gw"
+Date: Wed, 27 Apr 2022 23:09:01 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+```
+
 ## Survey submission
 
 ## Survey response
