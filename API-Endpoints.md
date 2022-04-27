@@ -100,6 +100,45 @@ Date: Wed, 27 Apr 2022 22:26:39 GMT
 Connection: keep-alive
 Keep-Alive: timeout=5
 ```
+## Specific Surveys 
+
+### /survey/:surveyid(GET)
+
+#### Request cURL
+
+```
+curl http://localhost:5000/survey/1
+```
+
+#### Response body
+
+```
+{
+    "survey_name": "Survey 5",
+    "owner_id": 5,
+    "survey_intro": "Please fill out the questions below.",
+    "questions": [
+        {
+            "type": "FreeInput",
+            "question": "Test 3"
+        }
+    ],
+    "survey_id": 5
+}
+```
+
+#### Response headers
+
+```
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Access-Control-Allow-Origin: *
+Content-Type: application/json; charset=utf-8
+Content-Length: 162
+ETag: W/"a2-biv4PfK+MTq5wAAXXS8y8k5IORA"
+Date: Wed, 27 Apr 2022 23:16:54 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
 
 ## Surveys for a specific user
 
@@ -166,53 +205,6 @@ curl http://localhost:5000/surveys/5
             }
         ],
         "survey_id": 2
-    },
-    {
-        "_id": "6260b6e8767918ddfe5fe5a5",
-        "survey_name": "Survey 5",
-        "owner_id": 5,
-        "survey_intro": "Please fill out the questions below.",
-        "questions": [
-            {
-                "type": "FreeInput",
-                "question": "Test 3"
-            }
-        ],
-        "survey_id": 5
-    },
-    {
-        "_id": "62636b7991e57b5f52bcc6eb",
-        "survey_name": "Test Survey",
-        "owner_id": 5,
-        "survey_intro": "Please fill out the questions below.",
-        "questions": [
-            {
-                "type": "FreeInput",
-                "question": "What is your bmi?"
-            }
-        ],
-        "survey_id": 7
-    },
-    {
-        "_id": "62636bd791e57b5f52bcc6ee",
-        "survey_name": "Again Test",
-        "owner_id": 5,
-        "survey_intro": "Please fill out the questions below.",
-        "questions": [
-            {
-                "type": "FreeInput",
-                "question": "Hello there"
-            },
-            {
-                "type": "FreeInput",
-                "question": "Hi there"
-            },
-            {
-                "type": "FreeInput",
-                "question": "Next"
-            }
-        ],
-        "survey_id": 8
     }
 ]
 ```
