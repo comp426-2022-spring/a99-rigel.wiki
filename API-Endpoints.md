@@ -224,7 +224,7 @@ Connection: keep-alive
 Keep-Alive: timeout=5
 ```
 
-## Survey submission
+## Survey Creation
 
 ### /add_survey/:userid (POST)
 
@@ -318,4 +318,63 @@ Date: Wed, 27 Apr 2022 23:20:45 GMT
 Connection: keep-alive
 Keep-Alive: timeout=5
 ```
+
+## Survey Response Creation
+
+### /add_result/:surveyid (POST)
+
+#### Request body
+
+```
+{
+    "result": [
+            {
+                "type": "FreeInput",
+                "text": "Answer1"
+            },
+            {
+                "type": "FreeInput",
+                "text": "Answer2"
+            },
+            {
+                "type": "FreeInput",
+                "text": "Answer3"
+            }
+        ]
+}
+```
+
+#### Request cURL
+
+```
+curl http://localhost:5000/add_result/1
+```
+
+#### Response body
+
+```
+{
+    "status": "sucess",
+    "result": {
+        "acknowledged": true,
+        "insertedId": "6269d0b7a7a4c8e861e01d13"
+    }
+}
+```
+
+#### Response headers
+
+```
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Access-Control-Allow-Origin: *
+Content-Type: application/json; charset=utf-8
+Content-Length: 90
+ETag: W/"5a-kQL4I7gk4SIB7U2LMy75URB2zkM"
+Date: Wed, 27 Apr 2022 23:24:39 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+```
+
+
 
