@@ -275,9 +275,47 @@ Connection: keep-alive
 Keep-Alive: timeout=5
 ```
 
-## Survey response
+# Response collection
 
-## Response collection
+## Results of a specific survey
 
-# Ad-hoc
-This section includes temporary API used for development, and the APIs will be removed in production.
+### /result/:surveyid (GET)
+
+#### Request cURL
+
+```
+curl http://localhost:5000/result/5
+```
+
+#### Response body
+
+```
+[
+    {
+        "_id": "62636af591e57b5f52bcc6e8",
+        "survey_id": 5,
+        "response_time": "2022-04-23T02:56:53.378Z",
+        "result": [
+            {
+                "type": "FreeInput",
+                "text": "Hanging on"
+            }
+        ]
+    }
+]
+```
+
+#### Response headers
+
+```
+HTTP/1.1 200 OK
+X-Powered-By: Express
+Access-Control-Allow-Origin: *
+Content-Type: application/json; charset=utf-8
+Content-Length: 145
+ETag: W/"91-0eCtCd/TQiobA39KPim5HUTbKaY"
+Date: Wed, 27 Apr 2022 23:20:45 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+```
+
